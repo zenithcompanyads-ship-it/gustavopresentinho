@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arte Felpuda — Mundo Felpudo</title>
+<style>
+  :root{
+    --amarelo:#EDC845;
+    --amarelo-escuro:#E0B72E;
+    --amarelo-claro:#FFFDF2;
+    --amarelo-borda:#F2E6A8;
+    --texto:#1f2330;
+    --texto-suave:#5b5f6b;
+    --verde:#2ea043;
+    --verde-claro:#d8f5dd;
+    --rosa-claro:#fbe2e2;
+    --rosa-texto:#d9534f;
+    --branco:#ffffff;
+    --fundo:#ffffff;
+    --sombra:0 4px 14px rgba(0,0,0,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#eef0f3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--texto);line-height:1.45}
+  .app{max-width:560px;margin:0 auto;background:var(--fundo);min-height:100vh;box-shadow:0 0 40px rgba(0,0,0,.06);overflow:hidden}
+  .pad{padding:26px 22px}
+
+  /* Progress bar */
+  .progress-wrap{position:sticky;top:0;z-index:20;background:#fff;padding:14px 22px 10px;border-bottom:1px solid #f0f0f0}
+  .progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .progress-label{font-size:12px;font-weight:700;color:var(--texto-suave);letter-spacing:.3px}
+  .progress-track{height:9px;background:#eee;border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--amarelo),var(--amarelo-escuro));border-radius:99px;width:0;transition:width .45s cubic-bezier(.22,1,.36,1)}
+
+  /* Headings */
+  h1.q{font-size:24px;font-weight:800;text-align:center;line-height:1.25;margin:8px 6px 22px}
+  h1.q .hi{color:var(--amarelo-escuro)}
+  h2.sec{font-size:23px;font-weight:800;text-align:center;line-height:1.25;margin-bottom:14px}
+  h2.sec .hi{color:var(--amarelo-escuro)}
+  .mark{background:var(--amarelo);color:#1f2330;padding:2px 10px;border-radius:6px;display:inline-block;font-weight:800}
+  .mark-y{background:var(--amarelo)}
+
+  p.body{font-size:15px;text-align:center;color:var(--texto);margin:0 auto 16px;max-width:430px}
+  p.body b{font-weight:800}
+  .green-t{color:var(--verde);font-weight:700}
+  .pink-t{color:#e36b6b;font-weight:700}
+  .orange-t{color:#e08a2e;font-weight:700}
+
+  /* Options */
+  .options{display:flex;flex-direction:column;gap:13px;margin-bottom:6px}
+  .opt{display:flex;align-items:center;gap:12px;background:var(--amarelo-claro);border:1.5px solid var(--amarelo-borda);border-radius:14px;padding:15px 16px;cursor:pointer;transition:transform .12s ease,box-shadow .2s ease,border-color .2s;box-shadow:0 2px 5px rgba(0,0,0,.04);text-align:left}
+  .opt:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08);border-color:var(--amarelo)}
+  .opt:active{transform:scale(.99)}
+  .opt .emoji{font-size:24px;line-height:1;flex-shrink:0}
+  .opt .chev{width:20px;height:20px;border-radius:50%;border:1.5px solid #cdbf7a;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#b8a64f;font-size:11px}
+  .opt .txt{font-size:14.5px;font-weight:600;color:#33373f}
+  .micro{font-size:11.5px;color:#9aa0ab;text-align:center;margin-top:16px}
+
+  /* Buttons */
+  .btn{display:block;width:100%;background:var(--amarelo);color:#1f2330;border:none;border-radius:14px;padding:17px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 var(--amarelo-escuro);transition:transform .1s,box-shadow .1s;margin-top:18px}
+  .btn:hover{filter:brightness(1.03)}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--amarelo-escuro)}
+  .btn.cta-buy{background:var(--amarelo);font-size:17px}
+
+  /* Image blocks */
+  .imgcard{border-radius:16px;overflow:hidden;margin:6px auto 4px;max-width:430px;box-shadow:var(--sombra)}
+  .imgcard img{display:block;width:100%}
+
+  /* Hero */
+  .hero-title{text-align:center;margin-bottom:14px}
+  .hero-title .l1{font-size:20px;font-weight:800;letter-spacing:.5px}
+  .hero-title .l2{margin-top:6px}
+
+  /* List (image 13) */
+  .checklist{list-style:none;display:flex;flex-direction:column;gap:13px;margin-top:8px}
+  .checklist li{font-size:14.5px;display:flex;gap:9px;align-items:flex-start;color:#2a2e38}
+  .checklist li .ck{flex-shrink:0;font-size:15px;margin-top:1px}
+  .checklist li b{font-weight:800}
+
+  .banner-green{background:var(--verde-claro);border-radius:14px;padding:18px;text-align:center;margin-bottom:20px}
+  .banner-green .ttl{color:var(--verde);font-weight:800;font-size:16px;margin-bottom:6px}
+  .banner-green .sub{font-weight:800;font-size:15px;color:#1f2330}
+
+  /* Bonus */
+  .bonus{display:flex;flex-direction:column;gap:12px;margin:8px 0 18px}
+  .bonus .row{font-size:14.5px;color:#2a2e38}
+  .bonus .tag{background:var(--amarelo);font-weight:800;padding:1px 8px;border-radius:5px;margin-right:5px;display:inline-block}
+  .bonus-title{text-align:center;font-weight:800;font-size:16px;color:#c9591f;margin-bottom:14px}
+
+  /* Price box */
+  .pricebox{border:2px solid var(--verde);border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 4px;background:#fff}
+  .pricebox .name{color:var(--amarelo-escuro);font-weight:800;font-size:17px}
+  .pricebox .right{background:#f1f1f1;border-radius:10px;padding:7px 12px;text-align:right;flex-shrink:0}
+  .pricebox .old{font-size:11px;color:#8b8f99;text-decoration:line-through;line-height:1}
+  .pricebox .new{font-size:20px;font-weight:800;color:var(--amarelo-escuro);line-height:1.1}
+  .pricebox .vista{font-size:11px;color:#6b6f7a}
+
+  .secure{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+  .secure .badge{background:#f3f4f6;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:800;color:#3f8a3f;display:flex;align-items:center;gap:5px}
+  .secure .pay{font-size:11px;font-weight:800;color:#3a4a6b;background:#eef1f7;border-radius:5px;padding:5px 8px}
+
+  .scarcity{background:var(--rosa-claro);color:#c0392b;border-radius:12px;padding:12px 16px;text-align:center;font-size:14px;font-weight:600;margin:6px 0 18px}
+  .scarcity b{font-weight:800}
+
+  .author{text-align:center;margin-top:18px}
+  .author .nm{font-weight:800;font-size:17px;margin:14px 0 8px}
+  .author p{font-size:14px;color:#444;max-width:430px;margin:0 auto 10px}
+
+  .testi-title{text-align:center;font-weight:800;font-size:19px;line-height:1.3;margin-bottom:16px}
+
+  .fade{animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .back{background:none;border:none;color:#9aa0ab;font-size:13px;font-weight:600;cursor:pointer;padding:6px 0;margin-bottom:2px}
+  .back:hover{color:#5b5f6b}
+
+  .center{text-align:center}
+  .spacer{height:8px}
+  @media (max-width:420px){
+    h1.q,h2.sec{font-size:21px}
+    .pad{padding:22px 18px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="progress-wrap" id="progWrap" style="display:none">
+    <div class="progress-top">
+      <span class="progress-label" id="progLabel">Pergunta 1 de 8</span>
+      <span class="progress-label" id="progPct">12%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+
+  <div id="screen" class="pad"></div>
+</div>
+
+<script>
+/* ----------------------------------------------------------
+   ARTE FELPUDA — QUIZ FUNIL DE VENDA
+   Copy e estrutura mantidas conforme as imagens originais.
+---------------------------------------------------------- */
+
+const QUIZ_STEPS = [
+  { id:'q1', title:['Pra começar, me conta uma coisa:','Qual seu nível de experiência com ','Arte Felpuda?'],
+    options:[
+      {e:'🧶', t:'Já faço algumas peças, mas quero melhorar minhas técnicas'},
+      {e:'😅', t:'Eu sei fazer algumas peças simples, mas quero aprender mais'},
+      {e:'🥰', t:'Nunca fiz, mas quero começar'},
+    ]},
+  { id:'q2', title:['Esse vai ser o seu primeiro treinamento com ','Arte Felpuda?'],
+    options:[
+      {e:'🥰', t:'Nunca fiz nenhum treinamento, esse será o primeiro'},
+      {e:'😄', t:'Já fiz outro treinamento'},
+      {e:'🥳', t:'Já fiz vários treinamentos'},
+    ]},
+  { id:'q3', title:['Quanto tempo você tem disponível para ','aprender?'],
+    options:[
+      {e:'🕐', t:'Entre 30 minutos a 1 hora'},
+      {e:'🕒', t:'Entre 3 a 4 horas'},
+      {e:'🕙', t:'Tenho muito tempo livre'},
+    ]},
+  { id:'q4', title:['O que você mais deseja conquistar com a ','Arte Felpuda?'],
+    options:[
+      {e:'💲', t:'Minha independência financeira e viver do que eu amo'},
+      {e:'🏠', t:'Contribuir nas contas de casa e garantir mais tranquilidade pra mim e minha família'},
+      {e:'💜', t:'Ter um tempo só meu, pra relaxar e colocar minha criatividade em prática'},
+    ]},
+  { id:'q5', title:['Depois que você aprender as fazer as peças de ','Arte Felpuda, qual será sua meta?'],
+    options:[
+      {e:'💸', t:'Aprender como vender e lucrar com as peças'},
+      {e:'🏀', t:'Fazer apenas como um hobby'},
+      {e:'💲', t:'Melhorar meus resultados no meu negócio'},
+    ]},
+  { id:'q6', title:['Você prefere qual estilo de ','Arte Felpuda?'],
+    options:[
+      {e:'🌸', t:'Flores'},
+      {e:'💜', t:'Chaveiros'},
+      {e:'💐', t:'Buquês'},
+      {e:'🧸', t:'Bichinhos'},
+      {e:'💡', t:'Luminária'},
+      {e:'😍', t:'Todos'},
+    ]},
+];
+
+let stepIndex = 0;            // índice dentro do funil completo
+const totalQuestions = QUIZ_STEPS.length;
+let answeredQuestions = 0;
+
+const screen = document.getElementById('screen');
+const progWrap = document.getElementById('progWrap');
+const progFill = document.getElementById('progFill');
+const progLabel = document.getElementById('progLabel');
+const progPct = document.getElementById('progPct');
+
+function setProgress(qNum){
+  if(qNum===0){ progWrap.style.display='none'; return; }
+  progWrap.style.display='block';
+  const pct = Math.round((qNum/totalQuestions)*100);
+  progFill.style.width = pct+'%';
+  progLabel.textContent = `Pergunta ${qNum} de ${totalQuestions}`;
+  progPct.textContent = pct+'%';
+}
+
+function go(html, qNum){
+  setProgress(qNum||0);
+  screen.innerHTML = html;
+  screen.classList.remove('fade'); void screen.offsetWidth; screen.classList.add('fade');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- TELA 1: ABERTURA / VSL ---------- */
+function renderIntro(){
+  go(`
+    <div class="hero-title">
+      <div class="l1">A NOVA TENDÊNCIA DE 2026:</div>
+      <div class="l2"><span class="mark">ARTE FELPUDA</span></div>
+    </div>
+    <p class="body">Me chamo <b>Luana Oliveira</b>, e desde 2017 vivo 100% do artesanato com <span class="orange-t">Fio Felpudo</span>. Um tipo de artesanato que conquistou o coração (e o bolso!) de milhares de mulheres.</p>
+    <p class="body">Criei um jeito <b>simples</b> e <b>lucrativo</b> pra você começar do zero a faturar mais de <b style="color:#d9534f">R$3.000,00</b> por mês fazendo peças lindas com <b>fio felpudo</b>, mesmo que nunca tenha feito nada parecido antes.</p>
+
+    <div class="imgcard">
+      <img alt="Luana Oliveira" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=60" onerror="this.parentElement.style.display='none'">
+    </div>
+
+    <p class="body" style="margin-top:14px">💙 Já são mais de <b>5 mil</b> alunas transformando criatividade em <span class="green-t">renda extra</span> e trabalhando de casa, no seu próprio ritmo.</p>
+
+    <p class="body">E o melhor? Eu vou te ensinar o <b>passo a passo</b> pra você também viver disso. Sem precisar investir muito ou depender dos outros.</p>
+    <p class="body"><b>Clica no botão abaixo e responda o questionário!</b></p>
+
+    <button class="btn" onclick="startQuiz()">Continuar!</button>
+  `, 0);
+}
+
+/* ---------- PERGUNTAS ---------- */
+function startQuiz(){ stepIndex=0; answeredQuestions=0; renderQuestion(0); }
+
+function renderQuestion(i){
+  const q = QUIZ_STEPS[i];
+  const qNum = i+1;
+  const titleHTML = `<h1 class="q">${q.title[0]}${q.title[1]?'<br>':''}${q.title[1]||''}${q.title[2]?'<span class="hi">'+q.title[2]+'</span>':''}`
+    // fallback for 2-part titles where last segment is highlighted
+    ;
+  // Build title respecting highlight segments
+  let t = '';
+  if(q.title.length===3){
+    t = `${q.title[0]}<br>${q.title[1]}<span class="hi">${q.title[2]}</span>`;
+  } else if(q.title.length===2){
+    t = `${q.title[0]}<span class="hi">${q.title[1]}</span>`;
+  } else {
+    t = q.title[0];
+  }
+
+  const opts = q.options.map((o,idx)=>`
+    <div class="opt" onclick="answer(${i},${idx})">
+      <span class="emoji">${o.e}</span>
+      <span class="chev">›</span>
+      <span class="txt">${o.t}</span>
+    </div>`).join('');
+
+  go(`
+    <h1 class="q">${t}</h1>
+    <div class="options">${opts}</div>
+    <p class="micro">Personalizamos o seu pacote de acordo com suas respostas.</p>
+  `, qNum);
+}
+
+function answer(i,idx){
+  answeredQuestions = Math.max(answeredQuestions, i+1);
+  // após a última pergunta, intercalar telas de "objeção" e depois oferta
+  if(i < QUIZ_STEPS.length-1){
+    renderQuestion(i+1);
+  } else {
+    renderObjExperiencia();
+  }
+}
+
+/* ---------- TELAS DE OBJEÇÃO (entre quiz e oferta) ---------- */
+function renderObjExperiencia(){
+  setProgress(totalQuestions);
+  go(`
+    <h2 class="sec">Precisa ter <span class="hi">experiência</span> em artesanato?</h2>
+    <p class="body"><b>Não!</b> O método que eu ensino é simples e rápido. Com apenas 3 movimentos em poucas horas você já consegue criar peças lindas apenas <b>dobrando, modelando e ajustando</b>, mesmo que nunca tenha feito nada parecido antes.</p>
+    <p class="body">Todas as peças do treinamento seguem o mesmo processo e seguindo o passo a passo, você vai conseguir fazer suas peças de <b>Arte Felpuda</b>.</p>
+    <div class="imgcard">
+      <img alt="peças felpudas" src="https://images.unsplash.com/photo-1513519245088-0e12902e35ca?auto=format&fit=crop&w=800&q=60" onerror="this.parentElement.style.display='none'">
+    </div>
+    <button class="btn" onclick="renderObjMaterial()">Continuar</button>
+  `);
+}
+
+function renderObjMaterial(){
+  go(`
+    <h2 class="sec">O <span class="hi">material</span> é caro?</h2>
+    <p class="body"><b>Nem um pouco!</b> Na Shopee ou em loja de armarinhos, o kit é <b>menos de R$ 20,00,</b> e com um kit você consegue fazer várias peças de Arte Felpuda. Investindo muito pouco, e conseguindo vender cada peça pelo triplo ou mais do valor investido.</p>
+    <div class="imgcard">
+      <img alt="kit de fio chenille" src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=800&q=60" onerror="this.parentElement.style.display='none'">
+    </div>
+    <button class="btn" onclick="renderTestimonials()">Continuar</button>
+  `);
+}
+
+function renderTestimonials(){
+  go(`
+    <p class="testi-title">Olha o que minhas alunas estão dizendo sobre o treinamento <span class="mark">Mundo Felpudo!</span></p>
+    <div class="imgcard">
+      <img alt="depoimentos das alunas" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=60" onerror="this.parentElement.style.display='none'">
+    </div>
+    <p class="body" style="margin-top:16px">Resultados reais de alunas que começaram do zero e hoje vendem suas peças. 💕</p>
+    <button class="btn" onclick="renderQualified()">Quero aprender!</button>
+  `);
+}
+
+/* ---------- OFERTA ---------- */
+function renderQualified(){
+  setProgress(totalQuestions);
+  go(`
+    <div style="height:5px;background:var(--amarelo);border-radius:99px;margin:0 0 18px"></div>
+    <div class="banner-green">
+      <div class="ttl">Parabéns!</div>
+      <div class="sub">Você foi <b>qualificada</b> para participar do treinamento MUNDO FELPUDO!</div>
+    </div>
+
+    <h2 class="sec" style="font-size:20px">Olha tudo o que você vai aprender no treinamento <span class="mark" style="font-size:18px">Mundo Felpudo!</span></h2>
+
+    <ul class="checklist">
+      <li><span class="ck">✅</span><span><b>Acesso vitalício</b>, assista sempre que quiser</span></li>
+      <li><span class="ck">✅</span><span><b>Vídeos aulas,</b> explicando o passo a passo da produção de cada peça</span></li>
+      <li><span class="ck">✅</span><span><b>Aprenda</b> a fazer buquês, diversas flores, vasos, chaveiros, lembrancinhas, bichinhos, personalizados, e muito mais!</span></li>
+      <li><span class="ck">✅</span><span>Técnicas especiais para <b>dar forma e acabamento profissional</b> às peças</span></li>
+      <li><span class="ck">✅</span><span>Diferença entre <b>tipos de fio</b> felpudo (espessura, maciez e resistência)</span></li>
+      <li><span class="ck">✅</span><span>Como deixar as peças <b>resistentes e duráveis</b></span></li>
+      <li><span class="ck">✅</span><span><b>Lista</b> de materiais e onde comprá-los</span></li>
+      <li><span class="ck">✅</span><span>Plataforma de cursos de <b>fácil acesso</b> por aplicativo</span></li>
+      <li><span class="ck">✅</span><span>Como <b>calcular o preço</b> ideal de cada peça para lucrar 100% em cima</span></li>
+      <li><span class="ck">✅</span><span>Como <b>vender nas redes sociais</b> e atrair seus primeiras clientes</span></li>
+      <li><span class="ck">✅</span><span>Método para faturar até <b>R$ 3.000 por mês</b> com suas peças</span></li>
+      <li><span class="ck">✅</span><span><b>Ideias de embalagens e etiquetas</b> lindas para valorizar seu produto</span></li>
+      <li><span class="ck">✅</span><span>Dicas para <b>fidelizar clientes</b> e criar sua marca própria</span></li>
+      <li><span class="ck">✅</span><span>Estratégias de <b>posts e reels</b> para atrair seguidores e clientes</span></li>
+    </ul>
+
+    <button class="btn" onclick="renderBonus()">Quero garantir minha vaga!</button>
+  `);
+}
+
+function renderBonus(){
+  go(`
+    <div class="bonus-title">🎁 Ganhe 4 BÔNUS grátis se garantir sua vaga AGORA:</div>
+    <div class="bonus">
+      <div class="row"><span class="tag">Bônus 1:</span> Meu <b>Guia de Conservação</b> e Durabilidades das peças.</div>
+      <div class="row"><span class="tag">Bônus 2:</span> <b>Acesso vitalício</b> ao treinamento pra você ver quando quiser no seu ritmo.</div>
+      <div class="row"><span class="tag">Bônus 3:</span> <b>Embalagens e Apresentação do Produto</b> que mais duram e mais chamam a atenção.</div>
+      <div class="row"><span class="tag">Bônus 4:</span> <b>Como precificar</b> de forma inteligente, atrativa e lucrativa!</div>
+    </div>
+
+    <div class="pricebox">
+      <div class="name">Curso Mundo Felpudo</div>
+      <div class="right">
+        <div class="old">DE R$ 217 POR</div>
+        <div class="new">9X de 5,14</div>
+        <div class="vista">Ou à vista R$37,90</div>
+      </div>
+    </div>
+
+    <button class="btn cta-buy" onclick="renderCheckout()">Clique aqui e garanta o treinamento!</button>
+  `);
+}
+
+function renderCheckout(){
+  go(`
+    <div class="secure">
+      <span class="badge">🔒 COMPRA 100% SEGURA</span>
+      <span class="pay">VISA</span><span class="pay">MASTER</span><span class="pay">PIX</span><span class="pay">BOLETO</span>
+    </div>
+
+    <div class="scarcity">⚠️ <b>Corra!</b> Falta apenas <b>13 vagas</b> disponíveis</div>
+
+    <h2 class="sec" style="font-size:20px">Alguns dos <span class="hi">vários modelos</span> que você vai aprender comigo:</h2>
+    <div class="imgcard">
+      <img alt="modelos de flores felpudas" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=60" onerror="this.parentElement.style.display='none'">
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="pricebox">
+      <div class="name">Curso Mundo Felpudo</div>
+      <div class="right">
+        <div class="old">DE R$ 217 POR</div>
+        <div class="new">9X de 5,14</div>
+        <div class="vista">Ou à vista R$37,90</div>
+      </div>
+    </div>
+
+    <button class="btn cta-buy" onclick="finalCTA()">Clique aqui e garanta o treinamento!</button>
+
+    <div class="author">
+      <div class="imgcard" style="max-width:300px;margin-top:18px">
+        <img alt="Luana Oliveira" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=60" onerror="this.parentElement.style.display='none'">
+      </div>
+      <div class="nm">Luana Oliveira</div>
+      <p>Criadora do treinamento <b>Mundo Felpudo</b> e apaixonada por artesanato desde 2017.</p>
+      <p>Minha história começou de forma simples: vi minha mãe fazendo crochê, achei legal, mas muito difícil. Foi aí que conheci o fio felpudo, que é muito mais fácil e cria peças parecidas, me encantei e comecei a fazer <b>buquês de flores, decorações, chaveiros, vasos, luminárias, bichinhos</b>. 🧸🎀✨</p>
+      <p>Me especializei em arame felpudo, acabamento, combinações de cores e estratégias de vendas, e hoje vivo daquilo que amo: criar peças artesanais lindas, sofisticadas e duráveis.</p>
+    </div>
+
+    <button class="btn cta-buy" onclick="finalCTA()">Quero garantir minha vaga agora!</button>
+    <div style="height:20px"></div>
+  `);
+}
+
+function finalCTA(){
+  // Aqui entra o link real do checkout (Hotmart/Kiwify/etc.)
+  alert('➡️ Aqui você conecta o link do seu checkout (Hotmart, Kiwify, etc.)\n\nEx: window.location.href = "https://pay.seucheckout.com/mundo-felpudo";');
+}
+
+/* iniciar */
+renderIntro();
+</script>
+</body>
+</html>
